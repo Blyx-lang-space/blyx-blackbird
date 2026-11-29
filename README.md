@@ -6,6 +6,9 @@ Resolve a wall-clock timestamp at a known gap or fold without guessing its offse
 
 One wall time can occur twice during a fall-back transition and disappear entirely during a forward jump. Expose the number of valid UTC candidates. [PEP 495, local time disambiguation](https://peps.python.org/pep-0495/)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-blackbird](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-blackbird.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-blackbird)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-blackbird** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-blackbird-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/blackbird#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-blackbird-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-blackbird-starter-0.1.0.zip)
