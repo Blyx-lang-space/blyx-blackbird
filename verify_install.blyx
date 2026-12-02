@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = blackbird_verify_install();
+    if failed != 0 {
+        stderr_line("blackbird: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(blackbird_check_name(failed));
+        process_exit(1);
+    }
+    println!("blackbird: installation checks passed");
+}

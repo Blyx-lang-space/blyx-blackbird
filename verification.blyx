@@ -1,0 +1,42 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use blackbird;
+
+fn blackbird_verification_matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+pub fn blackbird_verify_install() -> i64 {
+    let infinity = 1.0e300 * 1.0e300;
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, 1.0), [2, 11000, 0])) { return 1; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, 0.0), [2, 7400, 3600])) { return 2; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, 0.0, 3600.0, 0.0), [0, 0, 0])) { return 3; }
+    if !(blackbird_verification_matches(blackbird_resolve(0.0, 0.0, 0.0, 0.0, 2.0), [])) { return 4; }
+    if !(blackbird_verification_matches(blackbird_resolve(infinity, 10000.0, 3600.0, 0.0, 1.0), [])) { return 5; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, infinity, 3600.0, 0.0, 1.0), [])) { return 6; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, infinity, 0.0, 1.0), [])) { return 7; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, 3600.0, infinity, 1.0), [])) { return 8; }
+    if !(blackbird_verification_matches(blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, infinity), [])) { return 9; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn blackbird_check_name(code: i64) -> str {
+    if code == 1 { return "blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, 1.0) should match [2, 11000, 0]"; }
+    if code == 2 { return "blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, 0.0) should match [2, 7400, 3600]"; }
+    if code == 3 { return "blackbird_resolve(11000.0, 10000.0, 0.0, 3600.0, 0.0) should match [0, 0, 0]"; }
+    if code == 4 { return "blackbird_resolve(0.0, 0.0, 0.0, 0.0, 2.0) should match []"; }
+    if code == 5 { return "blackbird_resolve(infinity, 10000.0, 3600.0, 0.0, 1.0) should match []"; }
+    if code == 6 { return "blackbird_resolve(11000.0, infinity, 3600.0, 0.0, 1.0) should match []"; }
+    if code == 7 { return "blackbird_resolve(11000.0, 10000.0, infinity, 0.0, 1.0) should match []"; }
+    if code == 8 { return "blackbird_resolve(11000.0, 10000.0, 3600.0, infinity, 1.0) should match []"; }
+    if code == 9 { return "blackbird_resolve(11000.0, 10000.0, 3600.0, 0.0, infinity) should match []"; }
+    ""
+}
