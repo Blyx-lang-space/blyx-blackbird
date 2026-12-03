@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(blackbird_batch_header());
+    println!(blackbird_batch_record("11000.0\t10000.0\t3600.0\t0.0\t1.0"));
+    println!(blackbird_batch_record("11000.0\t10000.0\t3600.0\t0.0\t0.0"));
+}

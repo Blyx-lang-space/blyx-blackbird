@@ -1,0 +1,36 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use blackbird;
+
+pub fn blackbird_batch_header() -> str { "local\ttransition\tbefore\tafter\tfold" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn blackbird_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_local = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_local) { return [1]; }
+    let local = text_number(raw_local);
+    let raw_transition = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_transition) { return [2]; }
+    let transition = text_number(raw_transition);
+    let raw_before = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_before) { return [3]; }
+    let before = text_number(raw_before);
+    let raw_after = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_after) { return [4]; }
+    let after = text_number(raw_after);
+    let raw_fold = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_fold) { return [5]; }
+    let fold = text_number(raw_fold);
+    let result = blackbird_resolve(local, transition, before, after, fold);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
